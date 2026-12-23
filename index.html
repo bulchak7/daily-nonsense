@@ -73,7 +73,7 @@ const Q=[
  ['basket','What is sitting in your online basket right now?','Or the thing you keep looking at and closing the tab.'],
  ['weather','Describe your mood as weather','For example: sunny with a chance of naps.']
 ];
-const FORM='fe53a523fb03db618c4071278c58b17c';
+const FORM='1ce75b9a-f0a8-4964-a01b-2a1e5b47d3e3';
 const HINT='Every paper needs a reader. Press send and yours goes to the person who sent you here.';
 let A={},n=-1,run=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -118,12 +118,12 @@ $('copy').onclick=async()=>{
  catch{const r=document.createRange();r.selectNodeContents($('story'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('copy').textContent='Selected, now press copy'}
 };
 $('send').onclick=async()=>{
- const me=run,b=$('send'),stop=new AbortController(),t=setTimeout(()=>stop.abort(),120000);
- b.disabled=true;b.textContent='Sending…';$('hint').textContent='The delivery van is slow. This can take a minute, so keep the page open.';
+ const me=run,b=$('send'),stop=new AbortController(),t=setTimeout(()=>stop.abort(),30000);
+ b.disabled=true;b.textContent='Sending…';$('hint').textContent='The delivery van is on its way. Keep the page open for a moment.';
  let ok=false;
  try{
-  const res=await fetch('https://formsubmit.co/ajax/'+FORM,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({_subject:'The Daily Nonsense: a new paper',_template:'table',Name:A.name,'Coat money':A.buy,Basket:A.basket,Animal:A.animal,Place:A.place,Food:A.food,Talent:A.talent,Shout:A.shout,Number:A.number,Weather:A.weather,Paper:plain()})});
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:FORM,subject:'The Daily Nonsense: a new paper',from_name:'The Daily Nonsense',Name:A.name,'Coat money':A.buy,Basket:A.basket,Animal:A.animal,Place:A.place,Food:A.food,Talent:A.talent,Shout:A.shout,Number:A.number,Weather:A.weather,Paper:plain()})});
   ok=res.ok&&String((await res.json()).success)==='true';
  }catch{}
  clearTimeout(t);if(me!==run)return;
