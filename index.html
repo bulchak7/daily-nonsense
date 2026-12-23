@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Daily Nonsense</title>
-<meta name="claude:search" content="A two-minute fill-in-the-blanks word game. You answer ten quick, silly questions from a reporter without knowing what they are for, and your answers become the front page of a ridiculous newspaper. It ends with a finished paper to read, copy and send. Similar to Mad Libs.">
+<meta name="claude:search" content="A two-minute fill-in-the-blanks word game. You answer thirteen quick, silly questions from a reporter without knowing what they are for, and your answers become the front page of a ridiculous newspaper. It ends with a finished paper to read, copy and send. Similar to Mad Libs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Playfair+Display:wght@800;900&display=swap">
 <style>
@@ -64,12 +64,15 @@ const $=i=>document.getElementById(i);
 const Q=[
  ['name','First, your name','For the byline.'],
  ['animal','Name an animal','The first one that walks into your head.'],
+ ['colour','Pick a color for a very important hat','The one you always end up choosing.'],
  ['place','Name a town or city','Anywhere you would like to wake up tomorrow.'],
  ['food','A food you could eat every day','No judgement. The reporter had cereal for dinner.'],
  ['talent','What is your most useless talent?','For example: folding a fitted sheet, or guessing the time.'],
  ['buy','You find $100 in an old coat. What would you want to get with it?','It has to go today, on one thing, only for you. No bills, no groceries. Be exact, the editor checks receipts.'],
  ['shout','A word you shout when you stub your toe','It is a family newspaper, so roughly that word.'],
+ ['shop','A shop you could get lost in for hours','Real or online. Give the name if you can.'],
  ['number','Any number','Bigger than 3, please.'],
+ ['sunday','Finish the sentence: on a perfect lazy Sunday, I am…','Nobody needs anything from you all day.'],
  ['basket','What is sitting in your online basket right now?','Or the thing you keep looking at and closing the tab.'],
  ['weather','Describe your mood as weather','For example: sunny with a chance of naps.']
 ];
@@ -79,12 +82,14 @@ let A={},n=-1,run=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const bare=s=>s.replace(/^(an?|the)\s+/i,'').replace(/[.!?]+$/,'');
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const low=s=>s?s[0].toLowerCase()+s.slice(1):s;
 const an=s=>(/^[aeiou]/i.test(s)?'an ':'a ')+s;
 function story(){
  const a=bare(A.animal),end=s=>s.replace(/[.\s]+$/,'');
  return{head:`${cap(a)} elected mayor of ${end(A.place)}`,
- body:[`${cap(end(A.place))} woke up to a new mayor today: ${an(a)}, with ${A.name} running the campaign. The winning promise was free ${end(A.food)} for everyone, every day, forever.`,
- `The last voters were won over by a live show of ${A.name}'s rare talent: “${end(A.talent)}”. “I have seen it ${end(A.number)} times and I still cry,” said a neighbour. The mayor's first official word was “${bare(A.shout)}!”`],
+ body:[`${cap(end(A.place))} woke up to a new mayor today: ${an(a)}, with ${A.name} running the campaign. The winning promise was free ${end(A.food)} for everyone, every day, forever. The new mayor arrived in a hat of ${low(end(A.colour))}.`,
+ `The last voters were won over by a live show of ${A.name}'s rare talent: “${end(A.talent)}”. “I have seen it ${end(A.number)} times and I still cry,” said a neighbour. The mayor's first official word was “${bare(A.shout)}!”`,
+ `The first new law says that ${end(A.shop)} must stay open all night. ${A.name} could not be reached for comment. A note on the door gave the reason: “${end(A.sunday)}”.`],
  bits:[['Lost money found',`$100 turned up in an old coat belonging to ${A.name}. It was gone by lunch. The receipt says: ${end(A.buy)}.`],
  ['Open tabs seized',`Police searched ${A.name}'s browser at dawn. Still in the basket: ${end(A.basket)}.`],
  ['Weather',`${cap(end(A.weather))}.`]]};
@@ -100,7 +105,7 @@ function show(move){
   $('copy').textContent='Copy my paper';$('hint').textContent=HINT;$('send').textContent='Send my paper';$('send').disabled=false;run++;
  }else if(intro){
   $('count').textContent='';$('q').textContent='The front page is empty and we print in two minutes';
-  $('sub').textContent='A reporter has ten quick questions for you. Answer fast, do not overthink it, and see what ends up in the paper.';$('next').textContent='Start the interview';
+  $('sub').textContent='A reporter has thirteen quick questions for you. Answer fast, do not overthink it, and see what ends up in the paper.';$('next').textContent='Start the interview';
  }else{
   const [k,q,s]=Q[n];$('count').textContent=`Question ${n+1} of ${Q.length}`;$('q').textContent=q;$('sub').textContent=s;
   $('text').value=A[k]||'';$('next').textContent=n===Q.length-1?'Print the paper':'Next';
@@ -123,7 +128,7 @@ $('send').onclick=async()=>{
  let ok=false;
  try{
   const res=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:FORM,subject:'The Daily Nonsense: a new paper',from_name:'The Daily Nonsense',Name:A.name,'Coat money':A.buy,Basket:A.basket,Animal:A.animal,Place:A.place,Food:A.food,Talent:A.talent,Shout:A.shout,Number:A.number,Weather:A.weather,Paper:plain()})});
+   body:JSON.stringify({access_key:FORM,subject:'The Daily Nonsense: a new paper',from_name:'The Daily Nonsense',Name:A.name,'Coat money':A.buy,Basket:A.basket,Shop:A.shop,Color:A.colour,'Lazy Sunday':A.sunday,Animal:A.animal,Place:A.place,Food:A.food,Talent:A.talent,Shout:A.shout,Number:A.number,Weather:A.weather,Paper:plain()})});
   ok=res.ok&&String((await res.json()).success)==='true';
  }catch{}
  clearTimeout(t);if(me!==run)return;
