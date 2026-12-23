@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Daily Nonsense</title>
+<meta name="claude:search" content="A two-minute fill-in-the-blanks word game. You answer ten quick, silly questions from a reporter without knowing what they are for, and your answers become the front page of a ridiculous newspaper. It ends with a finished paper to read, copy and send. Similar to Mad Libs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Playfair+Display:wght@800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcb2e,#1f3f5b);--on:light-dark(#1d1a1a,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.5 "PT Serif",Georgia,serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:18px 16px 40px}
+#paper{background:#fbfaf6;color:#1d1a1a;padding:18px clamp(16px,4vw,34px) 26px;box-shadow:7px 7px 0 #0003}
+.mast{font:900 clamp(31px,8.4vw,58px)/1 "Playfair Display",Georgia,serif;text-align:center;margin:0}
+.date{display:flex;justify-content:space-between;gap:12px;border-block:2px solid;margin:10px 0 14px;padding:4px 0;font-size:14px}
+svg{display:block;width:100%;height:auto}
+h1,h2{font:900 clamp(27px,6vw,42px)/1.08 "Playfair Display",Georgia,serif;margin:16px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+h1{outline:0}h3{font:800 21px/1.15 "Playfair Display",Georgia,serif;margin:0 0 6px}
+p{margin:0 0 10px;overflow-wrap:anywhere}
+.count{font-size:14px;margin:14px 0 0}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input{flex:1 1 220px;font:17px "PT Serif",Georgia,serif;min-height:52px;padding:8px 14px;border:2px solid #1d1a1a;border-radius:0;background:#fff;color:#1d1a1a}
+button{font:700 17px "PT Serif",Georgia,serif;min-height:52px;padding:8px 20px;border:2px solid #1d1a1a;background:#fff;color:#1d1a1a;cursor:pointer}
+button.go{background:#cf2a2a;color:#fff;border-color:#cf2a2a}
+button:hover{background:#1d1a1a;color:#fff;border-color:#1d1a1a}
+button:focus-visible,input:focus-visible{outline:3px solid #1767b0;outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 26px;border-top:2px solid;margin-top:14px;padding-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#hint{margin:18px 0 0;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div id="paper">
+ <p class="mast">The Daily Nonsense</p>
+ <div class="date"><span id="date"></span><span>Free, and worth it</span></div>
+ <svg viewBox="0 0 640 270" role="img" aria-label="An empty podium with a top hat resting on it, surrounded by microphones">
+  <rect width="640" height="270" fill="#9fd0d8"/>
+  <path d="M0 0h150q-20 120-90 270H0zM640 0H490q20 120 90 270h60z" fill="#cf2a2a"/><path d="M40 0h26q0 130-46 270H0V230Q34 120 40 0zM112 0h20q-14 120-74 250l-16 20q62-140 70-270zM600 0h-26q0 130 46 270h20v-40Q606 120 600 0zM528 0h-20q14 120 74 250l16 20q-62-140-70-270z" fill="#a01d24"/>
+  <path d="M0 236h640v34H0z" fill="#6b4a3a"/><path d="M190 270l14-34h260l24 34z" fill="#573a2d"/>
+  <path d="M232 128h176l-18 124H250z" fill="#b9793f"/><path d="M376 128h32l-18 124h-26z" fill="#935a2b"/><path d="M220 114h200v18H220z" fill="#d6995a"/>
+  <circle cx="312" cy="188" r="28" fill="#ffcb2e"/><path d="M312 168l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#fff"/>
+  <path d="M278 44h72l-6 62h-60z" fill="#26222b"/><path d="M332 44h18l-6 62h-14z" fill="#111016"/><path d="M282 86h64l-2 14h-60z" fill="#cf2a2a"/><path d="M254 104h120q-6 12-22 12h-76q-16 0-22-12z" fill="#26222b"/>
+  <g stroke="#26222b" stroke-width="5" fill="none"><path d="M176 270q4-90 58-126M464 270q-4-90-58-126M206 270q10-70 44-96"/></g><g fill="#26222b"><circle cx="240" cy="140" r="11"/><circle cx="400" cy="140" r="11"/><circle cx="256" cy="170" r="10"/></g>
+  <path d="M480 40l8 20 20 8-20 8-8 20-8-20-20-8 20-8zM168 60l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff"/>
+ </svg>
+ <section id="ask" aria-live="polite">
+  <p class="count" id="count"></p>
+  <h1 id="q" tabindex="-1"></h1>
+  <p id="sub"></p>
+  <form id="form"><input id="text" autocomplete="off" maxlength="90" aria-labelledby="q"><button class="go" id="next">Next</button></form>
+  <div class="row"><button type="button" id="back">Back</button></div>
+ </section>
+ <article id="story" hidden></article>
+</div>
+<div id="end" hidden><p id="hint">Every paper needs a reader. Send yours to whoever sent you here.</p><div class="row"><button class="go" id="copy" type="button">Copy my paper</button><button id="edit" type="button">Change an answer</button><button id="again" type="button">Start again</button></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const Q=[
+ ['name','First, your name','For the byline.'],
+ ['animal','Name an animal','The first one that walks into your head.'],
+ ['place','Name a town or city','Anywhere you would like to wake up tomorrow.'],
+ ['food','A food you could eat every day','No judgement. The reporter had cereal for dinner.'],
+ ['talent','What is your most useless talent?','For example: folding a fitted sheet, or guessing the time.'],
+ ['buy','You find $100 in an old coat. What would you want to get with it?','It has to go today, on one thing, only for you. No bills, no groceries. Be exact, the editor checks receipts.'],
+ ['shout','A word you shout when you stub your toe','It is a family newspaper, so roughly that word.'],
+ ['number','Any number','Bigger than 3, please.'],
+ ['basket','What is sitting in your online basket right now?','Or the thing you keep looking at and closing the tab.'],
+ ['weather','Describe your mood as weather','For example: sunny with a chance of naps.']
+];
+let A={},n=-1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bare=s=>s.replace(/^(an?|the)\s+/i,'').replace(/[.!?]+$/,'');
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const an=s=>(/^[aeiou]/i.test(s)?'an ':'a ')+s;
+function story(){
+ const a=bare(A.animal),end=s=>s.replace(/[.\s]+$/,'');
+ return{head:`${cap(a)} elected mayor of ${end(A.place)}`,
+ body:[`${cap(end(A.place))} woke up to a new mayor today: ${an(a)}, with ${A.name} running the campaign. The winning promise was free ${end(A.food)} for everyone, every day, forever.`,
+ `The last voters were won over by a live show of ${A.name}'s rare talent: “${end(A.talent)}”. “I have seen it ${end(A.number)} times and I still cry,” said a neighbour. The mayor's first official word was “${bare(A.shout)}!”`],
+ bits:[['Lost money found',`$100 turned up in an old coat belonging to ${A.name}. It was gone by lunch. The receipt says: ${end(A.buy)}.`],
+ ['Open tabs seized',`Police searched ${A.name}'s browser at dawn. Still in the basket: ${end(A.basket)}.`],
+ ['Weather',`${cap(end(A.weather))}.`]]};
+}
+const plain=()=>{const s=story();return['THE DAILY NONSENSE','',s.head.toUpperCase(),...s.body,...s.bits.map(b=>`${b[0].toUpperCase()}: ${b[1]}`)].join('\n\n').replace('NONSENSE\n\n\n\n','NONSENSE\n\n')};
+function show(move){
+ const done=n>=Q.length,intro=n<0;
+ $('ask').hidden=done;$('story').hidden=$('end').hidden=!done;
+ $('text').hidden=$('back').hidden=intro;
+ if(done){
+  const s=story();
+  $('story').innerHTML=`<h2>${esc(s.head)}</h2>${s.body.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="cols">${s.bits.map(b=>`<div><h3>${b[0]}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>`;
+  $('copy').textContent='Copy my paper';
+ }else if(intro){
+  $('count').textContent='';$('q').textContent='The front page is empty and we print in two minutes';
+  $('sub').textContent='A reporter has ten quick questions for you. Answer fast, do not overthink it, and see what ends up in the paper.';$('next').textContent='Start the interview';
+ }else{
+  const [k,q,s]=Q[n];$('count').textContent=`Question ${n+1} of ${Q.length}`;$('q').textContent=q;$('sub').textContent=s;
+  $('text').value=A[k]||'';$('next').textContent=n===Q.length-1?'Print the paper':'Next';
+ }
+ if(move){if(done||intro)scrollTo(0,0);else $('text').focus()}
+ save();
+}
+const save=()=>window.claude?.hot?.snapshot(()=>({A,n,t:$('text').value}));
+$('form').onsubmit=e=>{e.preventDefault();if(n>=0){const v=$('text').value.trim();if(!v){$('text').focus();return}A[Q[n][0]]=v}n++;show(true)};
+$('back').onclick=()=>{n--;show(true)};
+$('edit').onclick=()=>{n=Q.length-1;show(true)};
+$('again').onclick=()=>{A={};n=-1;show(true)};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(plain());$('copy').textContent='Copied, now send it'}
+ catch{const r=document.createRange();r.selectNodeContents($('story'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('copy').textContent='Selected, now press copy'}
+};
+$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const start=d=>{if(d&&d.A){A=d.A;n=d.n}show();if(d&&d.t&&n>=0&&n<Q.length)$('text').value=d.t};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+</body>
+</html>
